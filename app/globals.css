@@ -1,0 +1,148 @@
+@import "tailwindcss";
+@import "react-loading-skeleton/dist/skeleton.css";
+
+:root {
+  /* =========================
+     Gaming Theme
+     ========================= */
+
+  /* Backgrounds */
+  --background: #080d18;
+  --surface: #0f1726;
+  --soft-surface: #162033;
+
+  /* Brand */
+  --primary: #7c3aed;
+  --primary-hover: #8b5cf6;
+  --accent: #22d3ee;
+
+  /* Text */
+  --text: #f8fafc;
+  --secondary-text: #94a3b8;
+
+  /* Borders */
+  --border: #243047;
+
+  /* Status */
+  --success: #22c55e;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+
+  /* Utility */
+  --yellow: #facc15;
+
+  /* Footer */
+  --footer: #050914;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+
+  font-family:
+    Arial,
+    Tahoma,
+    sans-serif;
+
+  font-weight: 500;
+}
+
+/* =========================
+   Scrollbar
+   ========================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* =========================
+   Selection
+   ========================= */
+
+::selection {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+/* =========================
+   Banner Animation
+   ========================= */
+
+@keyframes banner-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+/* =========================
+   Gaming Hero Motion
+   ========================= */
+
+@keyframes hero-in {
+  0% {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes hero-out {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.02);
+  }
+}
+
+/* فقط ورود اولیه Article */
+@keyframes article-in {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
