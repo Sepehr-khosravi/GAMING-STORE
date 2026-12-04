@@ -1,4 +1,3 @@
-
 import { TorobRepository } from "./torob.repository";
 
 import type {
@@ -12,6 +11,26 @@ const PAGE_SIZE = 100;
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
   "http://localhost:3000";
+
+/**
+ * Shape of a product as returned by TorobRepository.
+ * Matches the parameter type of `mapProduct`.
+ */
+type TorobRepoProduct = {
+  id: number;
+  title: string;
+  slug: string;
+  price: unknown;
+  offer: unknown;
+  images: string[];
+  description: string;
+  count: number;
+  createdAt: Date;
+  updatedAt: Date;
+  category: {
+    name: string;
+  };
+};
 
 export class TorobService {
   constructor(
@@ -47,21 +66,7 @@ export class TorobService {
   // MAP PRODUCT
   // =========================
 
-  private mapProduct(product: {
-    id: number;
-    title: string;
-    slug: string;
-    price: unknown;
-    offer: unknown;
-    images: string[];
-    description: string;
-    count: number;
-    createdAt: Date;
-    updatedAt: Date;
-    category: {
-      name: string;
-    };
-  }): TorobProduct {
+  private mapProduct(product: TorobRepoProduct): TorobProduct {
     const price = Number(product.price);
 
     const offer =
@@ -234,8 +239,9 @@ export class TorobService {
 
         next_cursor: null,
 
-        products: products.map((product) =>
-          this.mapProduct(product),
+        products: products.map(
+          (product: TorobRepoProduct) =>
+            this.mapProduct(product),
         ),
       };
     }
@@ -273,8 +279,9 @@ export class TorobService {
 
         next_cursor: null,
 
-        products: products.map((product) =>
-          this.mapProduct(product),
+        products: products.map(
+          (product: TorobRepoProduct) =>
+            this.mapProduct(product),
         ),
       };
     }
@@ -304,7 +311,7 @@ export class TorobService {
         next_cursor: result.nextCursor,
 
         products: result.products.map(
-          (product) =>
+          (product: TorobRepoProduct) =>
             this.mapProduct(product),
         ),
       };
@@ -317,7 +324,7 @@ export class TorobService {
     if ("page" in request) {
       const page = request.page;
 
-      let products;
+      let products: TorobRepoProduct[];
 
       if (
         request.sort ===
@@ -352,8 +359,9 @@ export class TorobService {
 
         next_cursor: null,
 
-        products: products.map((product) =>
-          this.mapProduct(product),
+        products: products.map(
+          (product: TorobRepoProduct) =>
+            this.mapProduct(product),
         ),
       };
     }

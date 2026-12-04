@@ -708,7 +708,7 @@ export async function createProduct(
 
       variants: {
         create: data.variants.map(
-          (variant) => ({
+          (variant: CreateProductData["variants"][number]) => ({
             color:
               variant.color ?? null,
 
@@ -837,7 +837,7 @@ export async function updateProduct(
         const existingVariantIds =
           new Set(
             existingVariants.map(
-              (variant) => variant.id
+              (variant: (typeof existingVariants)[number]) => variant.id
             )
           );
 

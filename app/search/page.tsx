@@ -43,7 +43,7 @@ export default async function SearchPage({
   try {
     const result = await getCategories();
 
-    categories = result.categories.map((category) => ({
+    categories = result.categories.map((category: Category) => ({
       id: category.id,
       name: category.name,
     }));

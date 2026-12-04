@@ -196,7 +196,10 @@ export async function getDashboard(): Promise<DashboardData> {
 
   const orderStatuses: DashboardOrderStatus[] =
     data.orderStatusGroups.map(
-      (item) => ({
+      (item: {
+        status: DashboardOrderStatus["status"];
+        _count: { id: number };
+      }) => ({
         status: item.status,
         count: item._count.id,
       })
