@@ -1,6 +1,16 @@
+
 import { NextRequest, NextResponse } from "next/server";
 import path from "path";
 import { readFile } from "fs/promises";
+
+const safeFilenamePattern =
+  /^(?:\d+-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|[a-zA-Z0-9_-]+)\.(jpg|jpeg|webp)$/i;
+
+const mimeTypes: Record<string, string> = {
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+  webp: "image/webp",
+};
 
 export async function GET(
   request: NextRequest,
@@ -15,62 +25,20 @@ export async function GET(
   try {
     const { filename } = await params;
 
-    // =====================================================
     // Validate filename
-    // =====================================================
-    //
-    // We only allow a plain filename.
-    //
-    // Rejected:
-    //
-    // ../secret
-    // ../../etc/passwd
-    // foo/bar.jpg
-    // foo\bar.jpg
-    //
-    // =====================================================
-
     if (
       !filename ||
       filename.includes("/") ||
       filename.includes("\\") ||
-      filename.includes("..")
+      filename.includes("..") ||
+      !safeFilenamePattern.test(filename)
     ) {
-      return new NextResponse(
-        "Invalid filename",
-        {
-          status: 400,
-        }
-      );
+      return new NextResponse("Invalid filename", {
+        status: 400,
+      });
     }
 
-    // =====================================================
-    // Extra filename validation
-    // =====================================================
-    //
-    // Uploaded files are always generated as:
-    //
-    // timestamp-UUID.jpg
-    //
-    // So there is no reason to accept arbitrary filenames.
-    // =====================================================
-
-  const safeFilenamePattern =
-    /^(?:\d+-[0-9a-fA-F-]+|(?:banner|phone|laptop|keyboard)-[1-9]\d*)\.jpg$/;
-
-    if (!safeFilenamePattern.test(filename)) {
-      return new NextResponse(
-        "Invalid filename",
-        {
-          status: 400,
-        }
-      );
-    }
-
-    // =====================================================
     // Resolve storage path
-    // =====================================================
-
     const filePath = path.join(
       process.cwd(),
       "storage",
@@ -78,46 +46,26 @@ export async function GET(
       filename
     );
 
-    // =====================================================
     // Read file
-    // =====================================================
-
     const file = await readFile(filePath);
 
-    // =====================================================
-    // Response
-    // =====================================================
+    const extension = path.extname(filename).slice(1).toLowerCase();
+    const contentType = mimeTypes[extension];
 
-    return new NextResponse(file, {
+    return new NextResponse(new Uint8Array(file), {
       status: 200,
       headers: {
-        "Content-Type": "image/jpeg",
-
-        // Images have generated immutable filenames.
-        "Cache-Control":
-          "public, max-age=31536000, immutable",
-
-        // Prevent MIME sniffing.
-        "X-Content-Type-Options":
-          "nosniff",
-
-        // Don't allow the image response to be embedded
-        // in unexpected browsing contexts.
-        "Content-Disposition":
-          "inline",
+        "Content-Type": contentType,
+        "Cache-Control": "public, max-age=31536000, immutable",
+        "X-Content-Type-Options": "nosniff",
+        "Content-Disposition": "inline",
       },
     });
   } catch (error) {
-    console.error(
-      "Error serving product image:",
-      error
-    );
+    console.error("Error serving product image:", error);
 
-    return new NextResponse(
-      "Image not found",
-      {
-        status: 404,
-      }
-    );
+    return new NextResponse("Image not found", {
+      status: 404,
+    });
   }
 }

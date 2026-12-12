@@ -1,11 +1,10 @@
+
+@import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap");
+
 @import "tailwindcss";
 @import "react-loading-skeleton/dist/skeleton.css";
 
 :root {
-  /* =========================
-     Gaming Theme
-     ========================= */
-
   /* Backgrounds */
   --background: #080d18;
   --surface: #0f1726;
@@ -33,6 +32,9 @@
 
   /* Footer */
   --footer: #050914;
+
+  /* Typography */
+  --font-main: "Vazirmatn", Tahoma, sans-serif;
 }
 
 * {
@@ -47,19 +49,24 @@ body {
   margin: 0;
   background: var(--background);
   color: var(--text);
-
-  font-family:
-    Arial,
-    Tahoma,
-    sans-serif;
-
-  font-weight: 500;
+  font-family: var(--font-main);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-/* =========================
-   Scrollbar
-   ========================= */
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
 
+button {
+  cursor: pointer;
+}
+
+/* Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -77,28 +84,20 @@ body {
   background: var(--primary);
 }
 
-/* =========================
-   Selection
-   ========================= */
-
+/* Selection */
 ::selection {
   background: var(--primary);
   color: #ffffff;
 }
 
-/* =========================
-   Banner Animation
-   ========================= */
-
+/* Banner Animation */
 @keyframes banner-shimmer {
   100% {
     transform: translateX(100%);
   }
 }
-/* =========================
-   Gaming Hero Motion
-   ========================= */
 
+/* Gaming Hero Motion */
 @keyframes hero-in {
   0% {
     opacity: 0;
@@ -123,7 +122,7 @@ body {
   }
 }
 
-/* فقط ورود اولیه Article */
+/* Hero Article Entry */
 @keyframes article-in {
   0% {
     opacity: 0;
@@ -145,4 +144,25 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background-image: linear-gradient(
+    90deg,
+    #162033 25%,
+    #243047 50%,
+    #162033 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.8s ease-in-out infinite;
 }

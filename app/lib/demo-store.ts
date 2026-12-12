@@ -32,9 +32,9 @@ const ago = (days: number) => new Date(now.getTime() - days * 86400000);
 const storagePath = "/api/uploads/products";
 
 const bannerImages = [
-  `${storagePath}/banner-1.jpg`,
-  `${storagePath}/banner-2.jpg`,
-  `${storagePath}/banner-3.jpg`,
+  `${storagePath}/banner-1.webp`,
+  `${storagePath}/banner-2.webp`,
+  `${storagePath}/banner-3.webp`,
 ];
 
 const phoneImages = Array.from(

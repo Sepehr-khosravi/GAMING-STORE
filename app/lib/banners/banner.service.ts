@@ -8,7 +8,7 @@ import type { Banner } from "./banner.types";
 import { isValidImageFilename } from "./banner-url.validate";
 
 export async function findBanners(): Promise<Banner[]> {
-  return await findAllBanners();
+  return findAllBanners();
 }
 
 export async function createNewBanner(
@@ -23,7 +23,7 @@ export async function createNewBanner(
     throw new Error("Invalid url!");
   }
 
-  return await createBanner({
+  return createBanner({
     url: data.url.trim(),
   });
 }
@@ -31,10 +31,7 @@ export async function createNewBanner(
 export async function removeBanner(
   id: number
 ): Promise<void> {
-  if (
-    !Number.isInteger(id) ||
-    id <= 0
-  ) {
+  if (!Number.isInteger(id) || id <= 0) {
     throw new Error("Invalid id");
   }
 

@@ -476,123 +476,70 @@ export default function HeroSection() {
           "
         />
 
-        {/* Skeleton content */}
 
+      {/* Skeleton content */}
+      <div
+        className="
+          relative z-10 mx-auto flex min-h-[calc(100svh-88px)]
+          w-full max-w-7xl items-center justify-center
+          px-5 py-20 text-center sm:px-8 lg:px-12
+        "
+      >
         <div
           className="
-            relative
-            z-10
-            mx-auto
-            flex
-            min-h-[calc(100svh-88px)]
-            max-w-7xl
-            items-center
-            px-5
-            py-20
-            sm:px-8
-            lg:px-12
+            flex w-full max-w-3xl flex-col items-center
+            gap-6
           "
         >
+          {/* Badge */}
           <div
             className="
-              w-full
-              max-w-2xl
-              space-y-5
+              h-8 w-36 animate-pulse rounded-full
+              border border-[#7C3AED]/20 bg-[#162033]
             "
-          >
-            {/* Badge */}
-
+          />
+      
+          {/* Title */}
+          <div className="flex w-full flex-col items-center gap-3">
             <div
               className="
-                h-8
-                w-32
-                animate-pulse
-                rounded-full
-                border
-                border-[#243047]
-                bg-[#162033]
+                h-10 w-[88%] max-w-2xl animate-pulse
+                rounded-xl bg-[#162033] sm:h-14 lg:h-16
               "
             />
-
-            {/* Title */}
-
-            <div className="space-y-3">
-              <div
-                className="
-                  h-10
-                  w-[85%]
-                  animate-pulse
-                  rounded-xl
-                  bg-[#162033]
-                  sm:h-14
-                  lg:h-16
-                "
-              />
-
-              <div
-                className="
-                  h-10
-                  w-[65%]
-                  animate-pulse
-                  rounded-xl
-                  bg-[#162033]
-                  sm:h-14
-                  lg:h-16
-                "
-              />
-            </div>
-
-            {/* Description */}
-
-            <div className="max-w-xl space-y-2 pt-2">
-              <div
-                className="
-                  h-4
-                  w-full
-                  animate-pulse
-                  rounded
-                  bg-[#162033]
-                "
-              />
-
-              <div
-                className="
-                  h-4
-                  w-[78%]
-                  animate-pulse
-                  rounded
-                  bg-[#162033]
-                "
-              />
-            </div>
-
-            {/* Buttons */}
-
-            <div className="flex gap-3 pt-3">
-              <div
-                className="
-                  h-12
-                  w-36
-                  animate-pulse
-                  rounded-xl
-                  bg-[#1C2940]
-                "
-              />
-
-              <div
-                className="
-                  h-12
-                  w-28
-                  animate-pulse
-                  rounded-xl
-                  border
-                  border-[#243047]
-                  bg-[#0F1726]
-                "
-              />
-            </div>
+      
+            <div
+              className="
+                h-10 w-[62%] max-w-xl animate-pulse
+                rounded-xl bg-[#162033] sm:h-14 lg:h-16
+              "
+            />
           </div>
-        </div>
+      
+          {/* Description */}
+          <div className="flex w-full max-w-2xl flex-col items-center gap-3 pt-1">
+            <div className="h-4 w-[95%] animate-pulse rounded-full bg-[#162033]" />
+            <div className="h-4 w-[75%] animate-pulse rounded-full bg-[#162033]" />
+          </div>
+      
+          {/* Buttons */}
+          <div className="mt-2 flex flex-wrap justify-center gap-3">
+            <div
+              className="
+                h-12 w-36 animate-pulse rounded-xl
+                bg-[#1C2940]
+              "
+            />
+      
+      <div
+        className="
+          h-12 w-28 animate-pulse rounded-xl
+          border border-[#243047] bg-[#0F1726]
+        "
+      />
+    </div>
+  </div>
+</div>
 
         {/* Bottom skeleton dots */}
 
@@ -759,8 +706,7 @@ export default function HeroSection() {
                 sm:leading-8
               "
             >
-              جدیدترین بازی‌ها و اکانت‌های دیجیتال را
-              با تجربه‌ای سریع، ساده و مطمئن پیدا کن.
+              از پردازنده و کارت گرافیک تا قطعات و تجهیزات جانبی؛ هر چیزی که برای ارتقای سیستم و تجربه‌ای بهتر نیاز داری، اینجاست.
             </p>
 
             <div className="mt-9">
@@ -786,7 +732,7 @@ export default function HeroSection() {
                 "
               >
                 <Gamepad2 size={18} />
-                مشاهده بازی‌ها
+                مشاهده محصولات
                 <ArrowLeft size={16} />
               </a>
             </div>
@@ -965,8 +911,10 @@ export default function HeroSection() {
           min-h-[calc(100svh-88px)]
           max-w-7xl
           items-center
+          justify-center
           px-5
           py-24
+          text-center
           sm:px-8
           lg:px-12
         "
@@ -981,11 +929,21 @@ export default function HeroSection() {
          */}
 
         <article
-          className={
-            isHeroEntered
-              ? "animate-[article-in_700ms_cubic-bezier(0.22,1,0.36,1)_forwards]"
-              : "opacity-0"
-          }
+          dir="rtl"
+          className={`
+            mx-auto
+            flex
+            w-full
+            max-w-3xl
+            flex-col
+            items-center
+            text-center
+            ${
+              isHeroEntered
+                ? "animate-[article-in_700ms_cubic-bezier(0.22,1,0.36,1)_forwards]"
+                : "opacity-0"
+            }
+          `}
         >
           {/* Badge */}
 
@@ -1019,17 +977,18 @@ export default function HeroSection() {
             />
 
             {currentBanner.badge ||
-              "FEATURED GAME"}
+              "انتخاب هوشمندانه، عملکرد قدرتمند"}
           </div>
 
           {/* Title */}
 
           <h1
             className="
-              max-w-2xl
+              mx-auto
+              max-w-3xl
               text-4xl
-              font-extrabold
-              leading-[1.1]
+              font-black
+              leading-[1.4]
               tracking-tight
               text-white
               drop-shadow-2xl
@@ -1038,27 +997,28 @@ export default function HeroSection() {
             "
           >
             {currentBanner.title ||
-              "بازی مورد علاقه‌ات"}
+              "سیستم قدرتمندت رو از اینجا بساز"}
           </h1>
 
           {/* Description */}
 
           <p
             className="
-              mt-5
-              max-w-xl
+              mx-auto
+              mt-6
+              max-w-2xl
               text-sm
               font-medium
-              leading-7
-              text-slate-200/80
+              leading-8
+              text-slate-200/85
               drop-shadow-lg
               sm:text-base
-              sm:leading-8
+              sm:leading-9
             "
           >
             {currentBanner.description ||
-              "جدیدترین بازی‌ها و اکانت‌های دیجیتال را با تجربه‌ای سریع و مطمئن تهیه کن."}
-          </p>
+          "از پردازنده و کارت گرافیک تا قطعات و تجهیزات جانبی؛ هر چیزی که برای ارتقای سیستم و تجربه‌ای بهتر نیاز داری، اینجاست."
+            }</p>
 
           {/* Actions */}
 
@@ -1092,7 +1052,7 @@ export default function HeroSection() {
               <Gamepad2 size={18} />
 
               {currentBanner.buttonText ||
-                "مشاهده بازی"}
+                "مشاهده محصولات"}
 
               <ArrowLeft
                 size={16}
@@ -1127,7 +1087,7 @@ export default function HeroSection() {
                 active:scale-[0.98]
               "
             >
-              دسته‌بندی‌ها
+              دسته‌بندی محصولات
             </a>
           </div>
         </article>
