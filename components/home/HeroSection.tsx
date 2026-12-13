@@ -1022,74 +1022,59 @@ export default function HeroSection() {
 
           {/* Actions */}
 
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a
-              href={
-                currentBanner.buttonUrl ||
-                "#products"
-              }
-              className="
-                group
-                inline-flex
-                h-12
-                items-center
-                gap-2.5
-                rounded-xl
-                bg-[#7C3AED]
-                px-6
-                text-sm
-                font-bold
-                text-white
-                shadow-[0_10px_35px_rgba(124,58,237,0.3)]
-                transition-all
-                duration-300
-                hover:-translate-y-0.5
-                hover:bg-[#8B5CF6]
-                hover:shadow-[0_14px_40px_rgba(124,58,237,0.4)]
-                active:scale-[0.98]
-              "
-            >
-              <Gamepad2 size={18} />
+              {/* Actions */}
+<div className="mt-8 flex w-full justify-center overflow-visible">
+  <div
+    className="
+      flex flex-nowrap items-center justify-center gap-2
+      max-w-full
+      [&>a]:shrink-0
+      [&>a]:whitespace-nowrap
+      max-[480px]:scale-90
+      max-[400px]:scale-[0.8]
+      max-[350px]:scale-[0.7]
+    "
+  >
+    {/* Primary Button */}
+    <a
+      href={currentBanner.buttonUrl || "#products"}
+      className="
+        group inline-flex h-12 items-center gap-2.5
+        rounded-xl bg-[#7C3AED] px-6
+        text-sm font-bold text-white
+        shadow-[0_10px_35px_rgba(124,58,237,0.3)]
+        transition-all duration-300
+        hover:-translate-y-0.5 hover:bg-[#8B5CF6]
+        hover:shadow-[0_14px_40px_rgba(124,58,237,0.4)]
+        active:scale-[0.98]
+      "
+    >
+      <Gamepad2 size={18} />
+      {currentBanner.buttonText || "مشاهده محصولات"}
+      <ArrowLeft
+        size={16}
+        className="transition-transform duration-200 group-hover:-translate-x-1"
+      />
+    </a>
 
-              {currentBanner.buttonText ||
-                "مشاهده محصولات"}
-
-              <ArrowLeft
-                size={16}
-                className="
-                  transition-transform
-                  duration-200
-                  group-hover:-translate-x-1
-                "
-              />
-            </a>
-
-            <a
-              href="#categories"
-              className="
-                inline-flex
-                h-12
-                items-center
-                rounded-xl
-                border
-                border-white/10
-                bg-[#0F1726]/60
-                px-6
-                text-sm
-                font-semibold
-                text-white
-                backdrop-blur-xl
-                transition-all
-                duration-300
-                hover:-translate-y-0.5
-                hover:border-white/20
-                hover:bg-[#162033]/80
-                active:scale-[0.98]
-              "
-            >
-              دسته‌بندی محصولات
-            </a>
-          </div>
+    {/* Secondary Button */}
+    <a
+      href="#categories"
+      className="
+        inline-flex h-12 items-center whitespace-nowrap
+        rounded-xl border border-white/10
+        bg-[#0F1726]/60 px-6
+        text-sm font-semibold text-white
+        backdrop-blur-xl transition-all duration-300
+        hover:-translate-y-0.5 hover:border-white/20
+        hover:bg-[#162033]/80
+        active:scale-[0.98]
+      "
+    >
+      دسته‌بندی محصولات
+    </a>
+  </div>
+</div>
         </article>
       </div>
 

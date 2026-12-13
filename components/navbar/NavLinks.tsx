@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 
 const links = [
@@ -16,17 +17,15 @@ export default function NavLinks({
 }: NavLinksProps) {
   if (mobile) {
     return (
-      <nav className="flex flex-col gap-1">
+      <nav className="flex w-full flex-col gap-1">
         {links.map((link) => (
           <Link
             key={link.href}
             href={link.href}
             className="
-              group
-              flex items-center
-              rounded-xl
-              px-3 py-3
-              text-sm font-medium
+              group flex min-h-11 w-full items-center
+              rounded-xl px-3 py-3
+              text-sm font-medium whitespace-nowrap
               text-slate-300
               transition-all duration-200
               hover:bg-[#162033]
@@ -34,7 +33,7 @@ export default function NavLinks({
               active:scale-[0.99]
             "
           >
-            <span className="transition-transform duration-200 group-hover:translate-x-[-2px]">
+            <span className="transition-transform duration-200 group-hover:-translate-x-0.5">
               {link.name}
             </span>
           </Link>
@@ -44,17 +43,17 @@ export default function NavLinks({
   }
 
   return (
-    <nav className="flex items-center gap-1">
+    <nav className="flex items-center justify-center gap-0.5 whitespace-nowrap">
       {links.map((link) => (
         <Link
           key={link.href}
           href={link.href}
           className="
-            group
-            relative
+            group relative
             rounded-lg
-            px-3 py-2
-            text-sm font-medium
+            px-2 py-2
+            2xl:px-3
+            text-sm font-medium whitespace-nowrap
             text-slate-300
             transition-all duration-200
             hover:bg-[#162033]
@@ -69,11 +68,8 @@ export default function NavLinks({
           {/* Hover indicator */}
           <span
             className="
-              absolute
-              bottom-1
-              left-1/2
-              h-0.5
-              w-0
+              absolute bottom-1 left-1/2
+              h-0.5 w-0
               -translate-x-1/2
               rounded-full
               bg-[#22D3EE]

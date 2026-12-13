@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -11,10 +12,10 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <header className="sticky top-3 z-[100] w-full px-3 sm:px-4">
+    <header className="sticky top-2 z-[100] w-full px-2 min-[380px]:px-3 sm:top-3 sm:px-4">
       <div
         className="
-          mx-auto max-w-7xl
+          relative mx-auto max-w-7xl
           overflow-hidden
           rounded-2xl
           border border-[#243047]
@@ -24,36 +25,46 @@ export default function Navbar() {
         "
       >
         {/* Main Navbar */}
-        <div className="flex h-[68px] items-center justify-between px-4 sm:px-5 lg:px-6">
-
+        <div
+          className="
+            flex h-[64px] w-full
+            flex-row
+            items-center justify-between
+            gap-2 px-3
+            sm:h-[68px] sm:px-5
+            lg:px-6
+            xl:flex-row
+          "
+        >
           {/* Logo */}
-          <Logo />
+          <div className="min-w-0 shrink">
+            <Logo />
+          </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:block">
+          <div className="hidden min-w-0 xl:block">
             <NavLinks />
           </div>
 
           {/* Desktop Right Section */}
-          <div className="hidden items-center gap-2.5 lg:flex">
+          <div className="hidden shrink-0 items-center gap-2 xl:flex">
             <SearchBarWrapper />
             <UserMenu />
           </div>
 
           {/* Mobile Actions */}
-          <div className="flex items-center gap-2 lg:hidden">
-
-            {/* Search */}
+          <div className="flex shrink-0 flex-row items-center gap-1.5 min-[380px]:gap-2 xl:hidden">
             <SearchBarWrapper mobile />
 
-            {/* Menu Button */}
             <button
               type="button"
-              onClick={() => setIsOpen(!isOpen)}
+              onClick={() => setIsOpen((prev) => !prev)}
               aria-label={isOpen ? "بستن منو" : "باز کردن منو"}
               aria-expanded={isOpen}
+              aria-controls="mobile-navbar-menu"
               className="
-                flex h-10 w-10 items-center justify-center
+                flex h-10 w-10 shrink-0
+                items-center justify-center
                 rounded-xl
                 border border-[#243047]
                 bg-[#162033]
@@ -75,19 +86,20 @@ export default function Navbar() {
 
         {/* Mobile Menu */}
         <div
+          id="mobile-navbar-menu"
+          aria-hidden={!isOpen}
           className={`
             overflow-hidden
             transition-all duration-300 ease-out
-            lg:hidden
+            xl:hidden
             ${
               isOpen
-                ? "max-h-[500px] opacity-100"
-                : "max-h-0 opacity-0"
+                ? "max-h-[32rem] opacity-100"
+                : "pointer-events-none max-h-0 opacity-0"
             }
           `}
         >
-          <div className="border-t border-[#243047] px-4 pb-5 pt-4 sm:px-5">
-
+          <div className="border-t border-[#243047] px-3 pb-5 pt-4 min-[380px]:px-4 sm:px-5">
             {/* Navigation */}
             <NavLinks mobile />
 
@@ -95,7 +107,6 @@ export default function Navbar() {
             <div className="mt-5 border-t border-[#243047] pt-4">
               <UserMenu mobile />
             </div>
-
           </div>
         </div>
       </div>
