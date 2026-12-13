@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import { UserRound } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
@@ -22,7 +23,7 @@ export default function UserMenu({
     return mobile ? (
       <div className="h-11 w-full animate-pulse rounded-xl bg-[#162033]" />
     ) : (
-      <div className="h-10 w-24 animate-pulse rounded-xl bg-[#162033]" />
+      <div className="h-10 w-20 shrink-0 animate-pulse rounded-xl bg-[#162033]" />
     );
   }
 
@@ -33,48 +34,31 @@ export default function UserMenu({
     return (
       <Link
         href="/dashboard"
-        className={
-          mobile
-            ? `
-              group
-              flex items-center gap-3
-              rounded-xl
-              border border-transparent
-              p-2
-              transition-all duration-200
-              hover:border-[#243047]
-              hover:bg-[#162033]
-            `
-            : `
-              group
-              flex items-center gap-3
-              rounded-xl
-              border border-transparent
-              px-2 py-1.5
-              transition-all duration-200
-              hover:border-[#243047]
-              hover:bg-[#162033]
-            `
-        }
+        className={`
+          group flex min-w-0 items-center gap-2
+          rounded-xl border border-transparent
+          transition-all duration-200
+          hover:border-[#243047]
+          hover:bg-[#162033]
+
+          ${
+            mobile
+              ? "w-full p-2.5 gap-3"
+              : "max-w-40 px-2 py-1.5 2xl:max-w-48"
+          }
+        `}
       >
         {/* Avatar */}
         <div
           className="
-            flex
-            h-9 w-9
-            shrink-0
-            items-center
-            justify-center
+            flex h-9 w-9 shrink-0
+            items-center justify-center
             rounded-full
             bg-gradient-to-br
-            from-[#7C3AED]
-            to-[#22D3EE]
-            text-sm
-            font-bold
-            text-white
+            from-[#7C3AED] to-[#22D3EE]
+            text-sm font-bold text-white
             shadow-[0_0_15px_rgba(124,58,237,0.2)]
-            transition-transform
-            duration-300
+            transition-transform duration-300
             group-hover:scale-105
           "
         >
@@ -82,12 +66,12 @@ export default function UserMenu({
         </div>
 
         {/* User info */}
-        <div className="min-w-0 text-right">
+        <div className="min-w-0 flex-1 text-right">
           <p className="truncate text-xs font-bold text-slate-100">
             {user.firstName || "کاربر"}
           </p>
 
-          <p className="mt-0.5 text-[10px] text-slate-500">
+          <p className="mt-0.5 truncate text-[10px] text-slate-500">
             حساب کاربری
           </p>
         </div>
@@ -100,15 +84,17 @@ export default function UserMenu({
    */
   if (mobile) {
     return (
-      <div className="flex w-full gap-2">
+      <div className="flex w-full min-w-0 gap-2">
         <Link
           href="/login"
           className="
-            flex h-11 flex-1
+            flex h-11 min-w-0 flex-1
             items-center justify-center
+            whitespace-nowrap
             rounded-xl
             border border-[#243047]
             bg-[#162033]
+            px-2
             text-sm font-medium
             text-slate-200
             transition-all duration-200
@@ -124,11 +110,12 @@ export default function UserMenu({
         <Link
           href="/register"
           className="
-            flex h-11 flex-1
+            flex h-11 min-w-0 flex-1
             items-center justify-center
-            gap-2
+            gap-2 whitespace-nowrap
             rounded-xl
             bg-[#7C3AED]
+            px-2
             text-sm font-medium
             text-white
             shadow-[0_6px_20px_rgba(124,58,237,0.2)]
@@ -138,7 +125,7 @@ export default function UserMenu({
             active:scale-[0.98]
           "
         >
-          <UserRound size={16} />
+          <UserRound size={16} className="shrink-0" />
           ثبت‌نام
         </Link>
       </div>
@@ -149,7 +136,7 @@ export default function UserMenu({
    * Guest - Desktop
    */
   return (
-    <div className="flex items-center gap-1.5">
+    <div className="flex shrink-0 items-center gap-1.5 whitespace-nowrap">
       <Link
         href="/login"
         className="
@@ -169,12 +156,12 @@ export default function UserMenu({
       <Link
         href="/register"
         className="
-          flex h-10
-          items-center
-          gap-2
+          flex h-10 shrink-0
+          items-center justify-center
+          gap-2 whitespace-nowrap
           rounded-xl
           bg-[#7C3AED]
-          px-4
+          px-3 2xl:px-4
           text-sm font-medium
           text-white
           shadow-[0_5px_18px_rgba(124,58,237,0.18)]

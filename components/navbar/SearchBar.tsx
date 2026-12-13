@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Search } from "lucide-react";
@@ -38,7 +39,7 @@ export default function SearchBar({
 
     const timeout = setTimeout(() => {
       inputRef.current?.focus();
-    }, 50);
+    }, 100);
 
     return () => clearTimeout(timeout);
   }, [isOpen, mobile]);
@@ -46,9 +47,7 @@ export default function SearchBar({
   const handleSearch = () => {
     const value = query.trim();
 
-    if (!value) {
-      return;
-    }
+    if (!value) return;
 
     router.push(`/search?q=${encodeURIComponent(value)}`);
 
@@ -66,10 +65,6 @@ export default function SearchBar({
 
   const openSearch = () => {
     setIsOpen(true);
-
-    requestAnimationFrame(() => {
-      inputRef.current?.focus();
-    });
   };
 
   /*
@@ -83,24 +78,19 @@ export default function SearchBar({
       <form
         onSubmit={handleSubmit}
         className={`
-          relative
-          flex
-          h-10
-          items-center
-          overflow-hidden
-          rounded-xl
-          border
+          relative flex h-10 min-w-0 shrink-0
+          items-center overflow-hidden
+          rounded-xl border
           border-[#243047]
           bg-[#162033]
           shadow-sm
           transition-[width,border-color,background-color]
-          duration-300
-          ease-out
+          duration-300 ease-out
 
           ${
             !isOpen
               ? "w-10"
-              : "w-[min(12rem,calc(100vw-7rem))]"
+              : "w-[min(11rem,calc(100vw-9rem))]"
           }
 
           ${
@@ -114,21 +104,14 @@ export default function SearchBar({
           type="button"
           onClick={openSearch}
           aria-label="باز کردن جستجو"
+          aria-expanded={isOpen}
           className="
-            absolute
-            left-0
-            top-0
-            z-20
-            flex
-            h-10
-            w-10
-            shrink-0
-            items-center
-            justify-center
+            absolute left-0 top-0 z-20
+            flex h-10 w-10 shrink-0
+            items-center justify-center
             rounded-xl
             text-slate-300
-            transition-all
-            duration-200
+            transition-all duration-200
             hover:text-white
             focus:outline-none
             active:scale-95
@@ -144,19 +127,14 @@ export default function SearchBar({
           onChange={(event) => setQuery(event.target.value)}
           placeholder="جستجوی بازی..."
           autoComplete="off"
+          tabIndex={isOpen ? 0 : -1}
           className={`
-            h-full
-            w-full
-            min-w-0
-            border-0
-            bg-transparent
-            pl-10
-            pr-3
-            text-xs
-            font-medium
+            h-full w-full min-w-0
+            border-0 bg-transparent
+            pl-10 pr-3
+            text-xs font-medium
             text-slate-100
-            outline-none
-            ring-0
+            outline-none ring-0
             placeholder:text-slate-500
             focus:border-0
             focus:outline-none
@@ -182,19 +160,16 @@ export default function SearchBar({
   return (
     <form
       onSubmit={handleSubmit}
-      className="relative w-48 xl:w-56"
+      className="relative w-40 shrink-0 2xl:w-56"
     >
       <Search
         size={17}
         className="
           pointer-events-none
-          absolute
-          left-3
-          top-1/2
+          absolute left-3 top-1/2
           -translate-y-1/2
           text-slate-500
-          transition-colors
-          duration-200
+          transition-colors duration-200
         "
       />
 
@@ -206,21 +181,15 @@ export default function SearchBar({
         placeholder="جستجوی بازی..."
         autoComplete="off"
         className="
-          h-10
-          w-full
+          h-10 w-full min-w-0
           rounded-xl
-          border
-          border-[#243047]
+          border border-[#243047]
           bg-[#162033]
-          pl-10
-          pr-4
-          text-sm
-          font-medium
+          pl-10 pr-3
+          text-sm font-medium
           text-slate-100
-          outline-none
-          ring-0
-          transition-all
-          duration-200
+          outline-none ring-0
+          transition-all duration-200
           placeholder:text-slate-500
 
           hover:border-[#33415B]
